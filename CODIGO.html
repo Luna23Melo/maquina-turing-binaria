@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicativo Validador de Cadena Binaria</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:30px;
+    color:#333;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h1,h2{
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#d9d9d9;
+    cursor:pointer;
+}
+.box{
+    margin-top:15px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    background:#fafafa;
+}
+.states{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+.state{
+    padding:10px 15px;
+    border:1px solid #999;
+    border-radius:10px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    border:1px solid #999;
+    padding:10px;
+    text-align:center;
+}
+</style>
+
+<script>
+function validateString(){
+
+    let input = document.getElementById('cadena').value;
+
+    let valid = /^1[01]*0$/.test(input);
+
+    document.getElementById('resultado').innerHTML = valid ? 'Cadena Válida' : 'Cadena Inválida';
+
+    document.getElementById('flujo').innerHTML = valid
+    ? '<div class="state">q0</div><div class="state">q1</div><div class="state">q2</div><div class="state">qf</div>'
+    : '<div class="state">q0</div><div class="state">qr</div>';
+}
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Aplicativo Validador de Cadena Binaria</h1>
+<p style="text-align:center;">Simulación de Máquina de Turing - Matemáticas Discretas</p>
+
+<label><b>Ingrese la cadena binaria:</b></label>
+<input id="cadena" placeholder="Ejemplo: 1010">
+
+<button onclick="validateString()">VALIDAR</button>
+
+<div class="box">
+Estado: <b id="resultado"></b>
+</div>
+
+<h2>Condiciones del Lenguaje</h2>
+<ul>
+<li>Debe iniciar con 1</li>
+<li>Solo puede contener 0 y 1</li>
+<li>Debe finalizar con 0</li>
+
+</ul>
+
+<h2>Visualización de Estados de la Máquina</h2>
+<div class="states" id="flujo">
+<div class="state">q0</div>
+<div class="state">q1</div>
+<div class="state">q2</div>
+<div class="state">qf</div>
+</div>
+
+<h2>Tabla de Estados </h2>
+<table>
+<tr>
+<th>Estado Actual</th>
+<th>Símbolo Leído</th>
+<th>Movimiento</th>
+<th>Nuevo Estado</th>
+</tr>
+
+<tr>
+<td>q0</td>
+<td>1</td>
+<td>→</td>
+<td>q1</td>
+</tr>
+
+<tr>
+<td>q1</td>
+<td>0 / 1</td>
+<td>→</td>
+<td>q1</td>
+</tr>
+
+<tr>
+<td>q1</td>
+<td>0 final</td>
+<td>→</td>
+<td>q2</td>
+</tr>
+
+<tr>
+<td>q2</td>
+<td>B</td>
+<td>-</td>
+<td>qf</td>
+</tr>
+
+<tr>
+<td>q0 / q1</td>
+<td>Entrada inválida</td>
+<td>-</td>
+<td>qr</td>
+</tr>
+</table>
+
+</div>
+
+</body>
+</html>
